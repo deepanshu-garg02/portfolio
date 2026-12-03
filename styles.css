@@ -149,7 +149,7 @@ strong { font-weight: 600; color: var(--ink); }
   align-items: end; margin-top: clamp(32px, 5vw, 56px);
 }
 .hero__lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); max-width: 60ch; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: flex-end; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -317,6 +317,16 @@ strong { font-weight: 600; color: var(--ink); }
 .list--edu li { display: grid; gap: 4px; }
 .list--edu span { color: var(--ink-3); font-size: 14px; }
 .list b { font-weight: 600; }
+.list .cert { display: grid; gap: 4px; }
+.list .cert span { color: var(--ink-3); font-size: 14px; }
+
+/* Icon link (hero LinkedIn) */
+.icon-link {
+  display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--ink);
+  transition: color .25s, border-color .25s, background .25s, transform .25s ease;
+}
+.icon-link:hover { color: #fff; background: #0a66c2; border-color: #0a66c2; transform: translateY(-2px); }
 
 /* Contact */
 .contact {
