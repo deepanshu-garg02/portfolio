@@ -2,7 +2,7 @@
 
 Personal portfolio site: plain HTML, CSS and JavaScript with no build step.
 
-Live: https://deepanshu-garg.pages.dev
+Live: https://deepanshu-garg.pages.dev, https://deepanshug.is-a.dev/
 
 ## Run locally
 
