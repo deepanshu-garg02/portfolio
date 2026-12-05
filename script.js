@@ -10,7 +10,7 @@
   }
   function applyThemeColor() {
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', currentTheme() === 'light' ? '#f4f1ea' : '#0f0f0d');
+    if (meta) meta.setAttribute('content', currentTheme() === 'light' ? '#eef1ea' : '#0b0d0c');
   }
   applyThemeColor();
   themeBtn.addEventListener('click', function () {
