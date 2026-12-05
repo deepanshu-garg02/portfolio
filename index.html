@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Deepanshu Garg — Senior AI Engineer</title>
-  <meta name="description" content="Deepanshu Garg is a Senior AI Engineer at Accenture building agentic AI systems with LangGraph, RAG and the Claude Agent SDK, on top of 5+ years of cloud and data engineering." />
+  <meta name="description" content="Deepanshu Garg is a Senior AI Engineer at Accenture building agentic AI systems with LangGraph, RAG and the Claude Agent SDK, on top of 5+ years of cloud and data engineering. Open-source projects: DocRAG, a hybrid-search RAG chatbot on Cloudflare, and a fault-tolerant multi-agent LLM pipeline." />
   <meta name="theme-color" content="#0b0d0c" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Deepanshu Garg — Senior AI Engineer" />
-  <meta property="og:description" content="Agentic AI, LangGraph, RAG, GCP, AWS & Terraform. 5+ years at Accenture." />
+  <meta property="og:description" content="Agentic AI, multi-agent systems, RAG, LangGraph, GCP, AWS &amp; Terraform. 5+ years at Accenture." />
   <meta name="twitter:card" content="summary" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="img/deepanshu.webp" type="image/webp" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 
   <script>
     // Apply saved theme before paint to avoid a flash.
@@ -52,6 +52,7 @@
       </a>
       <nav class="nav__links" id="navlinks" aria-label="Primary">
         <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#community">Community</a>
@@ -217,10 +218,80 @@
       </div>
     </section>
 
+    <!-- PROJECTS -->
+    <section class="section wrap" id="projects">
+      <header class="section__head reveal">
+        <span class="section__no">03</span>
+        <h2>Projects</h2>
+        <span class="section__note">Open source · built end to end</span>
+      </header>
+
+      <div class="projects">
+        <article class="project reveal">
+          <div class="project__top">
+            <span class="card__kicker">RAG · Cloudflare</span>
+            <span class="badge badge--live"><i></i>Live</span>
+          </div>
+          <h3>DocRAG</h3>
+          <p class="project__lede">
+            A PDF chatbot built on retrieval-augmented generation. Every answer cites its sources, and clicking
+            a citation opens the PDF <strong>at the exact page with the passage highlighted</strong>.
+          </p>
+          <ul class="project__points">
+            <li><b>Hybrid retrieval.</b> Vector search (Vectorize) plus BM25 keyword search (SQLite FTS5), merged with Reciprocal Rank Fusion.</li>
+            <li><b>Reranking.</b> A <code>bge-reranker-base</code> cross-encoder narrows the top 30 candidates to 5.</li>
+            <li><b>Streaming answers</b> over Server-Sent Events, with clickable <code>[n]</code> citations and a debug view of scores and timings for each stage.</li>
+            <li><b>Evaluation toolkit.</b> Generates synthetic datasets, measures hit@k, MRR and nDCG, and grades answers with an LLM judge.</li>
+            <li><b>Runs entirely on Cloudflare's free plan:</b> Pages, Workers (Hono), D1, KV, Vectorize and Workers AI.</li>
+          </ul>
+          <dl class="project__metrics">
+            <div><dt>96.3%</dt><dd>hit@5 on page retrieval</dd></div>
+            <div><dt>+11 pts</dt><dd>hit@1 from reranking (66.7→77.8%)</dd></div>
+            <div><dt>5.0/5</dt><dd>faithfulness, LLM-judged</dd></div>
+          </dl>
+          <ul class="tags"><li>RAG</li><li>Hybrid search</li><li>BM25</li><li>Vector search</li><li>Reranking</li><li>LLM evals</li><li>TypeScript</li><li>React</li><li>Cloudflare Workers</li><li>Workers AI</li><li>pdf.js</li></ul>
+          <div class="project__links">
+            <a class="btn btn--primary btn--sm" href="https://docrag.pages.dev" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--sm" href="https://github.com/deepanshu-garg02/docrag" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+            <span class="project__hint">The demo asks for a passcode</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__top">
+            <span class="card__kicker">Multi-agent · Distributed systems</span>
+            <span class="badge">MIT</span>
+          </div>
+          <h3>Multi-Agent Pipeline</h3>
+          <p class="project__lede">
+            A planner splits a goal into subtasks, workers run them <strong>in parallel</strong>, and a judge scores the
+            results and sends weak ones back for revision. <strong>Every agent runs as its own server</strong>, so the
+            pipeline still finishes cleanly when any one of them fails.
+          </p>
+          <ul class="project__points">
+            <li><b>Typed handoffs between agents.</b> Pydantic contracts are checked on both sides. Claude structured outputs make the LLM response the handoff object itself.</li>
+            <li><b>Resilience patterns.</b> Retries with exponential backoff and jitter, per-instance circuit breakers, worker failover, idempotent requests, and fallbacks for the planner and judge.</li>
+            <li><b>Checkpoint and resume.</b> If the orchestrator crashes, no finished subtask is lost.</li>
+            <li><b>Chaos testing</b> injects failures and latency per agent. Every log line carries a <code>run_id</code> and <code>trace_id</code>.</li>
+            <li>Six FastAPI services that run as local processes or with Docker Compose. An offline mock LLM lets the tests run without an API key.</li>
+          </ul>
+          <dl class="project__metrics">
+            <div><dt>6</dt><dd>independent services</dd></div>
+            <div><dt>84</dt><dd>tests, run in ~1 s</dd></div>
+            <div><dt>~96%</dt><dd>test coverage</dd></div>
+          </dl>
+          <ul class="tags"><li>Multi-agent systems</li><li>Claude API</li><li>Structured outputs</li><li>LLM-as-judge</li><li>Circuit breaker</li><li>Fault tolerance</li><li>Chaos engineering</li><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li></ul>
+          <div class="project__links">
+            <a class="btn btn--primary btn--sm" href="https://github.com/deepanshu-garg02/multi-agent-pipeline" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- EXPERIENCE -->
     <section class="section wrap" id="experience">
       <header class="section__head reveal">
-        <span class="section__no">03</span>
+        <span class="section__no">04</span>
         <h2>Experience</h2>
       </header>
 
@@ -280,17 +351,17 @@
     <!-- SKILLS -->
     <section class="section wrap" id="skills">
       <header class="section__head reveal">
-        <span class="section__no">04</span>
+        <span class="section__no">05</span>
         <h2>Toolkit</h2>
       </header>
       <div class="skills">
         <div class="skill-group reveal">
           <h3>AI &amp; Agents</h3>
-          <ul class="chips"><li>Claude Agent SDK</li><li>Claude Skills</li><li>LangGraph</li><li>LLMCompiler</li><li>RAG</li><li>MCP</li><li>Vertex AI Gemini</li><li>Azure AI</li><li>LLM evaluation</li></ul>
+          <ul class="chips"><li>Claude Agent SDK</li><li>Claude Skills</li><li>LangGraph</li><li>LLMCompiler</li><li>RAG</li><li>MCP</li><li>Vertex AI Gemini</li><li>Azure AI</li><li>LLM evaluation</li><li>Hybrid search &amp; reranking</li><li>Multi-agent systems</li></ul>
         </div>
         <div class="skill-group reveal">
           <h3>Cloud &amp; Infrastructure</h3>
-          <ul class="chips"><li>Google Cloud</li><li>AWS Lambda</li><li>API Gateway</li><li>Terraform</li><li>CloudFormation</li><li>GitHub Actions</li><li>GCS</li></ul>
+          <ul class="chips"><li>Google Cloud</li><li>AWS Lambda</li><li>API Gateway</li><li>Terraform</li><li>CloudFormation</li><li>GitHub Actions</li><li>GCS</li><li>Cloudflare Workers</li><li>Docker</li></ul>
         </div>
         <div class="skill-group reveal">
           <h3>Data Engineering</h3>
@@ -298,7 +369,7 @@
         </div>
         <div class="skill-group reveal">
           <h3>Languages &amp; Data</h3>
-          <ul class="chips"><li>Python</li><li>SQL</li><li>MongoDB</li><li>Java</li><li>Data modeling</li></ul>
+          <ul class="chips"><li>Python</li><li>TypeScript</li><li>FastAPI</li><li>React</li><li>SQL</li><li>MongoDB</li><li>Java</li><li>Data modeling</li></ul>
         </div>
         <div class="skill-group reveal">
           <h3>Reliability</h3>
@@ -310,7 +381,7 @@
     <!-- COMMUNITY -->
     <section class="section wrap" id="community">
       <header class="section__head reveal">
-        <span class="section__no">05</span>
+        <span class="section__no">06</span>
         <h2>Community</h2>
       </header>
       <div class="judges">
@@ -338,7 +409,7 @@
     <!-- CERTIFICATIONS -->
     <section class="section wrap" id="credentials">
       <header class="section__head reveal">
-        <span class="section__no">06</span>
+        <span class="section__no">07</span>
         <h2>Certifications</h2>
       </header>
       <div class="cert-feature">
@@ -364,7 +435,7 @@
     <!-- EDUCATION -->
     <section class="section wrap" id="education">
       <header class="section__head reveal">
-        <span class="section__no">07</span>
+        <span class="section__no">08</span>
         <h2>Education</h2>
       </header>
       <div class="edu">
@@ -391,7 +462,7 @@
     <section class="contact" id="contact">
       <div class="contact__bg" aria-hidden="true"></div>
       <div class="wrap contact__inner">
-        <p class="contact__kicker reveal">08 — Contact</p>
+        <p class="contact__kicker reveal">09 — Contact</p>
         <h2 class="contact__title reveal">Let's build something <em>useful</em>.</h2>
         <p class="contact__lede reveal">Agentic AI, cloud, or a hackathon that needs a judge. Say hi.</p>
 
