@@ -234,53 +234,50 @@
           </div>
           <h3>DocRAG</h3>
           <p class="project__lede">
-            A PDF chatbot built on retrieval-augmented generation. Every answer cites its sources, and clicking
-            a citation opens the PDF <strong>at the exact page with the passage highlighted</strong>.
+            A RAG chatbot for PDFs. Every answer cites its sources, and each citation opens the
+            <strong>exact page with the passage highlighted</strong>.
           </p>
           <ul class="project__points">
-            <li><b>Hybrid retrieval.</b> Vector search (Vectorize) plus BM25 keyword search (SQLite FTS5), merged with Reciprocal Rank Fusion.</li>
-            <li><b>Reranking.</b> A <code>bge-reranker-base</code> cross-encoder narrows the top 30 candidates to 5.</li>
-            <li><b>Streaming answers</b> over Server-Sent Events, with clickable <code>[n]</code> citations and a debug view of scores and timings for each stage.</li>
-            <li><b>Evaluation toolkit.</b> Generates synthetic datasets, measures hit@k, MRR and nDCG, and grades answers with an LLM judge.</li>
-            <li><b>Runs entirely on Cloudflare's free plan:</b> Pages, Workers (Hono), D1, KV, Vectorize and Workers AI.</li>
+            <li><b>Hybrid retrieval:</b> vector search and BM25, fused with Reciprocal Rank Fusion, then a cross-encoder reranker.</li>
+            <li><b>Evaluation-driven:</b> retrieval measured with hit@k, MRR and nDCG; answers graded by an LLM judge.</li>
+            <li><b>Streaming answers</b> with clickable citations and a per-stage debug view.</li>
+            <li><b>Serverless on Cloudflare:</b> Workers, D1, Vectorize and Workers AI.</li>
           </ul>
           <dl class="project__metrics">
-            <div><dt>96.3%</dt><dd>hit@5 on page retrieval</dd></div>
-            <div><dt>+11 pts</dt><dd>hit@1 from reranking (66.7→77.8%)</dd></div>
-            <div><dt>5.0/5</dt><dd>faithfulness, LLM-judged</dd></div>
+            <div><dt>96%</dt><dd>hit@5 page retrieval</dd></div>
+            <div><dt>78%</dt><dd>hit@1 after reranking</dd></div>
+            <div><dt>5/5</dt><dd>answer faithfulness</dd></div>
           </dl>
-          <ul class="tags"><li>RAG</li><li>Hybrid search</li><li>BM25</li><li>Vector search</li><li>Reranking</li><li>LLM evals</li><li>TypeScript</li><li>React</li><li>Cloudflare Workers</li><li>Workers AI</li><li>pdf.js</li></ul>
+          <ul class="tags"><li>RAG</li><li>Hybrid search</li><li>Reranking</li><li>LLM evals</li><li>TypeScript</li><li>React</li><li>Cloudflare Workers</li></ul>
           <div class="project__links">
             <a class="btn btn--primary btn--sm" href="https://docrag.pages.dev" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
             <a class="btn btn--sm" href="https://github.com/deepanshu-garg02/docrag" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
-            <span class="project__hint">The demo asks for a passcode</span>
           </div>
         </article>
 
         <article class="project reveal">
           <div class="project__top">
             <span class="card__kicker">Multi-agent · Distributed systems</span>
-            <span class="badge">MIT</span>
+            <span class="badge">Open source</span>
           </div>
           <h3>Multi-Agent Pipeline</h3>
           <p class="project__lede">
-            A planner splits a goal into subtasks, workers run them <strong>in parallel</strong>, and a judge scores the
-            results and sends weak ones back for revision. <strong>Every agent runs as its own server</strong>, so the
-            pipeline still finishes cleanly when any one of them fails.
+            A planner breaks a goal into subtasks, workers run them <strong>in parallel</strong>, and a judge
+            scores the output and requests revisions. <strong>Each agent is its own service</strong>, so a run
+            completes even when agents fail.
           </p>
           <ul class="project__points">
-            <li><b>Typed handoffs between agents.</b> Pydantic contracts are checked on both sides. Claude structured outputs make the LLM response the handoff object itself.</li>
-            <li><b>Resilience patterns.</b> Retries with exponential backoff and jitter, per-instance circuit breakers, worker failover, idempotent requests, and fallbacks for the planner and judge.</li>
-            <li><b>Checkpoint and resume.</b> If the orchestrator crashes, no finished subtask is lost.</li>
-            <li><b>Chaos testing</b> injects failures and latency per agent. Every log line carries a <code>run_id</code> and <code>trace_id</code>.</li>
-            <li>Six FastAPI services that run as local processes or with Docker Compose. An offline mock LLM lets the tests run without an API key.</li>
+            <li><b>Fault tolerance:</b> retries with backoff, circuit breakers, failover and graceful fallbacks.</li>
+            <li><b>Typed handoffs:</b> Pydantic contracts with Claude structured outputs.</li>
+            <li><b>Checkpoint and resume</b> after an orchestrator crash, verified with chaos testing.</li>
+            <li><b>FastAPI microservices,</b> deployable with Docker Compose.</li>
           </ul>
           <dl class="project__metrics">
             <div><dt>6</dt><dd>independent services</dd></div>
-            <div><dt>84</dt><dd>tests, run in ~1 s</dd></div>
-            <div><dt>~96%</dt><dd>test coverage</dd></div>
+            <div><dt>84</dt><dd>automated tests</dd></div>
+            <div><dt>96%</dt><dd>test coverage</dd></div>
           </dl>
-          <ul class="tags"><li>Multi-agent systems</li><li>Claude API</li><li>Structured outputs</li><li>LLM-as-judge</li><li>Circuit breaker</li><li>Fault tolerance</li><li>Chaos engineering</li><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li></ul>
+          <ul class="tags"><li>Multi-agent systems</li><li>Claude API</li><li>LLM-as-judge</li><li>Fault tolerance</li><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
           <div class="project__links">
             <a class="btn btn--primary btn--sm" href="https://github.com/deepanshu-garg02/multi-agent-pipeline" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
           </div>
